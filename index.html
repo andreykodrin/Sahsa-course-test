@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEATBONEXX: Sustainable Transformation</title>
+    <!-- Load Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter font and custom styles -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            /* Applying a subtle background texture/gradient for depth */
+            background-color: #0d121c; 
+            background-image: radial-gradient(at 0% 0%, #1a253a 0px, transparent 50%), radial-gradient(at 100% 100%, #1a253a 0px, transparent 50%);
+            color: #ffffff;
+        }
+        /* Style for text gradient, used in main headers */
+        .text-gradient {
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            /* Teal to Green gradient for health/energy */
+            background-image: linear-gradient(to right, #2DD4BF, #10B981); 
+        }
+        /* Custom border for recommended card */
+        .border-gradient-teal {
+            border-image-slice: 1;
+            border-width: 4px;
+            border-image-source: linear-gradient(to right, #2DD4BF, #10B981);
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-dark': '#0f172a', /* Deep Slate */
+                        'card-bg': '#1e293b', /* Slightly lighter card background */
+                    }
+                }
+            }
+        }
+
+        // --- JavaScript for multi-section simulation and navigation ---
+        
+        // Function to switch section visibility
+        function showSection(id) {
+            const sections = ['home', 'results', 'pricing', 'checkout', 'education']; 
+            sections.forEach(sectionId => {
+                const element = document.getElementById(sectionId);
+                if (element) {
+                    element.classList.add('hidden');
+                }
+            });
+            
+            const target = document.getElementById(id);
+            if (target) {
+                target.classList.remove('hidden');
+                // Scroll to the top of the section
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            // Update active navigation link
+            document.querySelectorAll('nav a').forEach(link => {
+                link.classList.remove('text-teal-400', 'border-teal-400');
+                link.classList.add('text-gray-400', 'border-transparent');
+                if (link.getAttribute('onclick').includes(`'${id}'`)) {
+                    link.classList.add('text-teal-400', 'border-teal-400');
+                    link.classList.remove('text-gray-400', 'border-transparent');
+                }
+            });
+        }
+        
+        // Function to switch between articles in the Education section
+        function showArticle(articleId) {
+            const articles = ['article1', 'article2', 'article3'];
+            articles.forEach(artId => {
+                document.getElementById(artId).classList.add('hidden');
+                // Remove active styles from tabs
+                document.getElementById('tab-' + artId).classList.remove('bg-teal-600', 'text-white', 'shadow-lg');
+                document.getElementById('tab-' + artId).classList.add('bg-card-bg', 'text-gray-300', 'hover:bg-gray-700');
+            });
+            
+            // Show target article and apply active styles to its tab
+            document.getElementById(articleId).classList.remove('hidden');
+            document.getElementById('tab-' + articleId).classList.remove('bg-card-bg', 'text-gray-300', 'hover:bg-gray-700');
+            document.getElementById('tab-' + articleId).classList.add('bg-teal-600', 'text-white', 'shadow-lg');
+        }
+
+
+        // Initialization: show home page on load and default article
+        document.addEventListener('DOMContentLoaded', () => {
+            showSection('home');
+            showArticle('article1'); // Show the first article initially
+            
+            // Set up handlers for "Buy" buttons
+            document.querySelectorAll('.buy-button').forEach(button => {
+                button.addEventListener('click', () => {
+                    // Navigate directly to the checkout form on click
+                    showSection('checkout'); 
+                });
+            });
+        });
+
+        // Custom alert function instead of alert()
+        function alertMessage(message, type) {
+            const alertBox = document.getElementById('custom-alert');
+            alertBox.textContent = message;
+            alertBox.classList.remove('hidden', 'bg-red-500', 'bg-green-500', 'bg-blue-500', 'opacity-0');
+            alertBox.classList.add('opacity-100');
+            
+            if (type === 'success') {
+                alertBox.classList.add('bg-green-500');
+            } else if (type === 'error') {
+                alertBox.classList.add('bg-red-500');
+            } else {
+                alertBox.classList.add('bg-blue-500');
+            }
+
+            // Show and hide after 4 seconds
+            setTimeout(() => {
+                alertBox.classList.remove('opacity-100');
+                alertBox.classList.add('opacity-0');
+                setTimeout(() => {
+                    alertBox.classList.add('hidden');
+                }, 300); // Matches transition duration
+            }, 4000);
+        }
+
+    </script>
+</head>
+
+<body class="min-h-screen">
+
+    <!-- Custom Alert Notification -->
+    <div id="custom-alert" class="hidden opacity-0 fixed top-4 left-1/2 transform -translate-x-1/2 p-4 rounded-lg shadow-2xl z-50 text-center transition-opacity duration-300">
+        <!-- Message text inserted by JS -->
+    </div>
+
+    <!-- Navigation (Header) -->
+    <header class="sticky top-0 bg-primary-dark bg-opacity-95 backdrop-blur-sm shadow-xl z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <nav class="flex justify-between items-center h-16">
+                <h1 class="text-2xl font-extrabold text-gradient">MEATBONEXX</h1>
+                <div class="flex space-x-4">
+                    <a onclick="showSection('home')" class="cursor-pointer text-teal-400 border-b-2 border-teal-400 pb-1 hover:text-teal-300 transition duration-150 text-sm sm:text-base">Home</a>
+                    <a onclick="showSection('education')" class="cursor-pointer text-gray-400 border-b-2 border-transparent pb-1 hover:text-teal-400 transition duration-150 text-sm sm:text-base">Education</a>
+                    <a onclick="showSection('results')" class="cursor-pointer text-gray-400 border-b-2 border-transparent pb-1 hover:text-teal-400 transition duration-150 text-sm sm:text-base">Transformation</a>
+                    <a onclick="showSection('pricing')" class="cursor-pointer text-gray-400 border-b-2 border-transparent pb-1 hover:text-teal-400 transition duration-150 text-sm sm:text-base">Courses</a>
+                    <a onclick="showSection('checkout')" class="cursor-pointer text-gray-400 border-b-2 border-transparent pb-1 hover:text-teal-400 transition duration-150 text-sm sm:text-base">Enroll</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+
+        <!-- 1. Home Section -->
+        <section id="home" class="hidden">
+            <div class="text-center py-20 bg-card-bg rounded-xl shadow-2xl">
+                <h2 class="text-4xl sm:text-6xl font-extrabold mb-4 leading-tight">
+                    Unlock a Sustainable Path to Your Best Shape. 
+                    <span class="text-gradient block mt-2">The Method That Works and Lasts.</span>
+                </h2>
+                <p class="text-xl text-gray-300 mb-8 max-w-3xl mx-auto">
+                    We understand the frustration of failed diets and the rebound effect. Our program delivers the knowledge and accountability needed to change not just your body, but your fundamental relationship with food and fitness. We build a lifestyle, not a short-term fix.
+                </p>
+                <button onclick="showSection('pricing')" class="bg-gradient-to-r from-teal-500 to-green-600 hover:from-teal-600 hover:to-green-700 text-white font-bold py-3 px-8 rounded-lg text-lg shadow-lg transform hover:scale-105 transition duration-300">
+                    Explore Our Programs &rarr;
+                </button>
+            </div>
+            
+            <!-- Value Proposition Features Section -->
+            <div class="grid md:grid-cols-3 gap-8 mt-16">
+                <div class="bg-card-bg p-6 rounded-xl shadow-xl hover:shadow-teal-500/30 transition duration-300 border border-gray-700">
+                    <h3 class="text-2xl font-semibold text-gradient mb-3">Science-Backed Method</h3>
+                    <p class="text-gray-300">Leave fad diets behind. Our plans are founded on clinical research and proven metabolic principles to ensure safe, effective, and lasting fat loss. We prioritize health and metabolic efficiency.</p>
+                </div>
+                <div class="bg-card-bg p-6 rounded-xl shadow-xl hover:shadow-teal-500/30 transition duration-300 border border-gray-700">
+                    <h3 class="text-2xl font-semibold text-gradient mb-3">Creating Permanent Habits</h3>
+                    <p class="text-gray-300">We focus on long-term well-being. Learn to effortlessly integrate nutrition and training into your daily life so your results stick without constant struggle or effort.</p>
+                </div>
+                <div class="bg-card-bg p-6 rounded-xl shadow-xl hover:shadow-teal-500/30 transition duration-300 border border-gray-700">
+                    <h3 class="text-2xl font-semibold text-gradient mb-3">Personalized Accountability</h3>
+                    <p class="text-gray-300">You won't walk this journey alone. Our community, expert coaches, and structured tracking provide motivation and bespoke advice tailored to your unique biology and goals.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 2. Education Section - Greatly Expanded Content -->
+        <section id="education" class="hidden">
+            <h2 class="text-4xl font-bold text-center mb-8 text-gradient">MEATBONEXX Education: The Foundation for Sustainable Change</h2>
+            <p class="text-center text-lg text-gray-400 mb-10">Read our in-depth articles to understand why our calculated, non-restrictive approach succeeds where every other quick-fix diet fails.</p>
+
+            <!-- Tabs/Navigation for Articles -->
+            <div class="flex flex-col sm:flex-row gap-4 mb-8">
+                <button id="tab-article1" onclick="showArticle('article1')" class="px-6 py-3 rounded-xl font-semibold text-sm sm:text-base transition duration-200 border border-gray-700 cursor-pointer">
+                    1. The Metabolic Pitfall
+                </button>
+                <button id="tab-article2" onclick="showArticle('article2')" class="px-6 py-3 rounded-xl font-semibold text-sm sm:text-base transition duration-200 border border-gray-700 cursor-pointer">
+                    2. Volume Strategy: Eat More, Weigh Less
+                </button>
+                <button id="tab-article3" onclick="showArticle('article3')" onclick="showArticle('article3')" class="px-6 py-3 rounded-xl font-semibold text-sm sm:text-base transition duration-200 border border-gray-700 cursor-pointer">
+                    3. The Caloric Density Trap
+                </button>
+            </div>
+
+            <!-- Article Content Container -->
+            <div class="bg-card-bg p-6 sm:p-10 rounded-xl shadow-2xl border border-gray-700">
+                
+                <!-- Article 1: The Metabolic Pitfall (Why Diets Fail) -->
+                <article id="article1" class="hidden">
+                    <h3 class="text-3xl font-extrabold text-teal-400 mb-4">Article 1. The Metabolic Pitfall: Why 95% of Restrictive Diets Guarantee Failure</h3>
+                    <p class="text-gray-300 mb-6">You've tried Keto, Intermittent Fasting (IF), low-carb, and low-fat. If you're reading this, chances are the weight came back, and then some. This isn't a failure of willpower. This is a predictable biological response known as **Adaptive Thermogenesis**—your body fighting back against perceived starvation. Restrictive dieting forces your body into a survival mode, leading directly to the *Metabolic Pitfall*.</p>
+
+                    <h4 class="text-2xl font-semibold text-white mt-6 mb-3">Deep Dive: The Hormonal Resistance Axis</h4>
+                    <p class="text-gray-300 mb-4">When you drastically cut calories, your internal hormonal system shifts into high alert:</p>
+                    
+                    <ul class="list-disc list-inside space-y-4 text-gray-300 ml-4 border-l-4 border-teal-500 pl-4 py-2">
+                        <li>
+                            <p><strong>Leptin and Ghrelin Dysregulation:</strong> Leptin, the satiety hormone produced by fat cells, plummets during extreme dieting. Simultaneously, Ghrelin, the hunger hormone, spikes dramatically and stays elevated even after meals. This isn't just a physical craving; it's a relentless biological imperative driving you to consume food, overriding your rational control.</p>
+                        </li>
+                        <li>
+                            <p><strong>Cortisol and Stress:</strong> Restrictive dieting is a physiological stressor. Elevated cortisol (the stress hormone) directly signals the body to preserve fat stores, particularly visceral fat around the abdomen, while potentially promoting the breakdown of metabolically active muscle tissue. This turns your weight loss effort into a metabolic loss effort.</p>
+                        </li>
+                        <li>
+                            <p><strong>Thyroid Hormone Suppression:</strong> Thyroid hormones (T3/T4) regulate your basal metabolic rate (BMR). In caloric scarcity, the body intentionally reduces T3 conversion, slowing your internal furnace. This means your body needs fewer calories to operate—you literally burn less energy existing.</p>
+                        </li>
+                    </ul>
+
+                    <h4 class="text-2xl font-semibold text-white mt-8 mb-3">Adaptive Thermogenesis: The Metabolic Slowdown</h4>
+                    <p class="text-gray-300 mb-6">The main defense mechanism is the reduction of **Total Daily Energy Expenditure (TDEE)**. Your body slows down non-exercise activity thermogenesis (NEAT)—the calories burned by fidgeting, walking, standing—without you even realizing it. You become lethargic and listless. If you previously burned 2,500 calories, a severe diet could drop your expenditure to 2,000. When you finally stop the diet and resume eating 2,500 calories, you are now in a **500-calorie surplus** compared to your lowered maintenance level, leading to rapid rebound weight gain.</p>
+
+                    <h4 class="text-2xl font-semibold text-white mt-8 mb-3">The Psychological Guilt Cycle</h4>
+                    <p class="text-gray-300 mb-4">Fad diets thrive on an "all-or-nothing" mentality. Once you label foods as "good" or "bad," the inevitable consumption of a "bad" food triggers a profound sense of failure and guilt. This often leads to a full-blown binge (the "What the Hell" effect), erasing weeks of effort and psychologically reinforcing the idea that you lack willpower. The cycle then restarts, each time damaging your relationship with food further.</p>
+
+                    <p class="bg-primary-dark p-4 rounded-lg border-l-4 border-red-500 mt-6">
+                        <strong>The MEATBONEXX Solution:</strong> We teach you to create a **mild, calculated caloric deficit** (15-20% max) that minimizes the metabolic panic response. By prioritizing macronutrient control and volume, we manage hunger hormones and prevent adaptive thermogenesis, ensuring stable, safe, and psychologically sustainable fat loss. We aim for fat loss, not metabolic damage.
+                    </p>
+                </article>
+
+                <!-- Article 2: Volume Strategy (Eating More to Lose Weight) -->
+                <article id="article2" class="hidden">
+                    <h3 class="text-3xl font-extrabold text-teal-400 mb-4">Article 2. The Volume Strategy: How to Eat Massive Meals and Still Lose Weight</h3>
+                    <p class="text-gray-300 mb-6">The single biggest challenge to any fat loss phase is hunger. Our revolutionary approach utilizes **Volume Eating**—a strategy that focuses on selecting foods with a low **caloric density**. This allows you to fill your stomach, activate satiety signals (mechanical satiety), and feel physically full while keeping your total calorie count low. You lose weight by strategically *eating more* food, not less.</p>
+
+                    <h4 class="text-2xl font-semibold text-white mt-6 mb-3">Understanding Caloric Density vs. Nutrient Density</h4>
+                    
+                    <ul class="list-disc list-inside space-y-3 text-gray-300 ml-4 border-l-4 border-green-500 pl-4 py-2">
+                        <li>
+                            <p><strong>Low Caloric Density (High Volume):</strong> Foods that contain few calories relative to their weight and volume. Example: 100g of lettuce $\approx$ 15 calories.</p>
+                        </li>
+                        <li>
+                            <p><strong>High Caloric Density (Low Volume):</strong> Foods that pack a lot of calories into a small space. Example: 100g of chocolate $\approx$ 550 calories. **The key is swapping dense foods for volume foods.**</p>
+                        </li>
+                        <li>
+                            <p><strong>Nutrient Density:</strong> The concentration of vitamins, minerals, and essential compounds. Crucially, the MEATBONEXX method integrates high nutrient density with low caloric density (e.g., green vegetables, berries, lean proteins).</p>
+                        </li>
+                    </ul>
+
+                    <h4 class="text-2xl font-semibold text-white mt-8 mb-3">The Critical Role of Protein: The Thermic Effect of Food (TEF)</h4>
+                    
+                    <p class="text-gray-300 mb-4">Protein is your metabolic secret weapon. It is the most satisfying macronutrient (highest satiety score) and, more importantly, requires the most energy to digest. This is the **Thermic Effect of Food (TEF)**:</p>
+                    
+                    <div class="bg-primary-dark p-4 rounded-lg border-l-4 border-teal-500 mb-6">
+                        <p><strong>TEF Breakdown:</strong> Your body spends calories just to process the food you eat. While carbohydrates require 5-10% of their calories for digestion and fats require 0-3%, **protein requires 20-30%**. If you eat 300 calories of protein, 60-90 calories are immediately burned off. By maximizing protein intake, you passively increase your TDEE and protect your muscle mass during a deficit.</p>
+                    </div>
+
+                    <h4 class="text-2xl font-semibold text-white mt-8 mb-3">Strategic Macronutrient Allocation for Volume</h4>
+                    
+                    <p class="text-gray-300 mb-4">We prioritize macros based on their impact on fat loss and volume:</p>
+                    
+                    <ul class="list-disc list-inside space-y-3 text-gray-300 ml-4">
+                        <li>
+                            <strong>Protein (High Priority):</strong> Set high—typically $1.8 \text{ to } 2.2$ grams per kilogram of body weight. Focus on lean sources: chicken breast, fish, lean red meat (MEATBONEXX!), eggs, and whey protein.
+                        </li>
+                        <li>
+                            <strong>Fats (Strictly Controlled):</strong> Fats are essential for hormones and brain function but are the most calorically dense ($9 \text{ kcal/g}$). We keep them moderate to low to create the necessary caloric headroom for volume foods. Never guesstimate oils, nuts, or butter.
+                        </li>
+                        <li>
+                            <strong>Carbohydrates (Flexible Fuel):</strong> Carbs (potatoes, rice, oats) are the primary fuel for high-intensity training and replenishment. They are necessary for energy and mood, allowing you to maximize performance while in a deficit. Their timing should be optimized around training sessions.
+                        </li>
+                    </ul>
+                    <p class="text-gray-300 mt-4">By mastering this allocation, you craft meals that are nutritionally complete, high in volume (filling your stomach), and engineered to keep you in a calorie deficit without feeling deprived.</p>
+                </article>
+
+                <!-- Article 3: Healthy vs. Weight Loss (The Caloric Density Trap) -->
+                <article id="article3" class="hidden">
+                    <h3 class="text-3xl font-extrabold text-teal-400 mb-4">Article 3. The Caloric Density Trap: Why Eating "Clean" Doesn't Guarantee Weight Loss</h3>
+                    <p class="text-gray-300 mb-6">The belief that eating only "healthy" food will automatically lead to weight loss is perhaps the most common mistake made by motivated individuals. The harsh reality is that the body processes calories, not moral labels. Many of the most nutritionally valuable foods also possess the highest **caloric density**, making it shockingly easy to unknowingly sabotage your deficit.</p>
+
+                    <h4 class="text-2xl font-semibold text-white mt-6 mb-3">The Hidden High-Calorie Healthy Traps</h4>
+                    
+                    <p class="text-gray-300 mb-4">Here are three prime examples of 'superfoods' that wreck calorie deficits if consumed mindlessly:</p>
+
+                    <div class="grid md:grid-cols-3 gap-6 text-gray-300 mt-6">
+                        <div class="bg-primary-dark p-4 rounded-lg border-l-4 border-yellow-500">
+                            <h5 class="text-xl font-bold text-yellow-300 mb-2">Nuts and Seeds (Stealth Calories)</h5>
+                            <p>Nuts are excellent sources of healthy fats, fiber, and micronutrients. However, they are $50-70\%$ fat. A small handful (approx. $30\text{g}$) of almonds contains about $180\text{ kcal}$. It is psychologically effortless to eat three or four handfuls while working, consuming $700+\text{ kcal}$—more than a substantial lunch—in minutes. If your daily deficit is $500\text{ kcal}$, this one snack puts you instantly into a surplus.</p>
+                        </div>
+                        <div class="bg-primary-dark p-4 rounded-lg border-l-4 border-green-500">
+                            <h5 class="text-xl font-bold text-green-300 mb-2">Oils and Dressings (The Liquid Calories)</h5>
+                            <p>Olive oil, coconut oil, and avocado oil are nutritionally superior to seed oils. But they are $100\%$ pure fat. One tablespoon ($15\text{ml}$) of olive oil contains $120\text{ kcal}$. Drizzling oil over a salad, roasting vegetables, or preparing eggs can easily add 3-4 tablespoons, contributing $360\text{ to } 480\text{ kcal}$ that most people fail to track. Liquid calories are metabolically invisible and bypass the satiety mechanisms.</p>
+                        </div>
+                        <div class="bg-primary-dark p-4 rounded-lg border-l-4 border-red-500">
+                            <h5 class="text-xl font-bold text-red-300 mb-2">Avocados and Smoothies (Volume Deception)</h5>
+                            <p>A medium avocado contains $250\text{ to } 350\text{ kcal}$. When blending a "healthy" smoothie with a full avocado, a scoop of peanut butter, a banana, and some milk, you are looking at $700\text{ to } 900\text{ kcal}$ in a single glass. Because the food is pre-digested (blended), your body consumes it rapidly and registers less satiety than if you had eaten the whole foods slowly. This is the definition of a high-density, low-satiety meal.</p>
+                        </div>
+                    </div>
+                    
+                    <h4 class="text-2xl font-semibold text-white mt-8 mb-3">The MEATBONEXX Discipline: Mindful Tracking</h4>
+                    <p class="text-gray-300 mb-4">Our methodology is not about restriction; it is about **awareness and control**. You absolutely can and should enjoy these nutrient-dense foods, but they must be treated with respect for their caloric power. We teach you to:</p>
+                    <ul class="list-disc list-inside space-y-2 text-gray-300 ml-4">
+                        <li>**Use Scales:** Never eyeball oils, nuts, or dressings. Use a kitchen scale to measure these items precisely.</li>
+                        <li>**Control Liquids:** Switch to oil sprays or use minimal, measured amounts of liquids.</li>
+                        <li>**Audit Healthy Snacks:** Recognize which "healthy" snacks are pushing you out of your caloric target.</li>
+                    </ul>
+                    <p class="text-gray-300 mt-4">At MEATBONEXX, we help you transition from the emotional, restrictive dieting mindset to an **intellectual, quantifiable approach to nutrition**, guaranteeing that your effort translates into measurable results.</p>
+                </article>
+
+            </div>
+        </section>
+
+
+        <!-- 3. Before & After Section (Results) -->
+        <section id="results" class="hidden">
+            <h2 class="text-4xl font-bold text-center mb-12 text-gradient">Real Stories. Real Transformation. Our Client Successes.</h2>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Transformation 1 (Male) -->
+                <div class="bg-card-bg rounded-xl shadow-2xl overflow-hidden transform hover:scale-[1.02] transition duration-300">
+                    <div class="p-4 border-b border-gray-700">
+                        <h3 class="text-xl font-bold text-gray-100 mb-2">Client A (Male)</h3>
+                        <p class="text-sm text-gray-400">Lost 33 lbs in 90 days. Focus: Strength and Endurance.</p>
+                    </div>
+                    <div class="flex flex-col items-center p-4 space-y-4">
+                        <!-- Image of the transformation -->
+                        <img src="https://placehold.co/150x150/EF4444/FFFFFF?text=BEFORE%0A(Heavier)" onerror="this.onerror=null; this.src='https://placehold.co/150x150/EF4444/FFFFFF?text=BEFORE'" alt="Before Photo Placeholder" class="w-full rounded-lg h-auto border-2 border-red-500 shadow-md">
+                        <img src="https://placehold.co/150x150/10B981/FFFFFF?text=AFTER%0A(Defined)" onerror="this.onerror=null; this.src='https://placehold.co/150x150/10B981/FFFFFF?text=AFTER'" alt="After Photo Placeholder" class="w-full rounded-lg h-auto border-2 border-green-500 shadow-md">
+                    </div>
+                </div>
+
+                <!-- Transformation 2 (Female) -->
+                <div class="bg-card-bg rounded-xl shadow-2xl overflow-hidden transform hover:scale-[1.02] transition duration-300">
+                    <div class="p-4 border-b border-gray-700">
+                        <h3 class="text-xl font-bold text-gray-100 mb-2">Client B (Female)</h3>
+                        <p class="text-sm text-gray-400">Shed 48 lbs over 5 months. Focus: Health and Energy.</p>
+                    </div>
+                    <div class="flex flex-col items-center p-4 space-y-4">
+                        <img src="https://placehold.co/150x150/EF4444/FFFFFF?text=BEFORE%0A(Heavier)" onerror="this.onerror=null; this.src='https://placehold.co/150x150/EF4444/FFFFFF?text=BEFORE'" alt="Before Photo Placeholder" class="w-full rounded-lg h-auto border-2 border-red-500 shadow-md">
+                        <img src="https://placehold.co/150x150/10B981/FFFFFF?text=AFTER%0A(Leaner)" onerror="this.onerror=null; this.src='https://placehold.co/150x150/10B981/FFFFFF?text=AFTER'" alt="After Photo Placeholder" class="w-full rounded-lg h-auto border-2 border-green-500 shadow-md">
+                    </div>
+                </div>
+
+                <!-- Transformation 3 (Male Focus) -->
+                <div class="bg-card-bg rounded-xl shadow-2xl overflow-hidden transform hover:scale-[1.02] transition duration-300">
+                    <div class="p-4 border-b border-gray-700">
+                        <h3 class="text-xl font-bold text-gray-100 mb-2">Client C (Male)</h3>
+                        <p class="text-sm text-gray-400">Cut 18 lbs for contest prep. Focus: Muscular Definition.</p>
+                    </div>
+                    <div class="flex flex-col items-center p-4 space-y-4">
+                        <img src="https://placehold.co/150x150/EF4444/FFFFFF?text=BEFORE%0A(Soft)" onerror="this.onerror=null; this.src='https://placehold.co/150x150/EF4444/FFFFFF?text=BEFORE'" alt="Before Photo Placeholder" class="w-full rounded-lg h-auto border-2 border-red-500 shadow-md">
+                        <img src="https://placehold.co/150x150/10B981/FFFFFF?text=AFTER%0A(Shredded)" onerror="this.onerror=null; this.src='https://placehold.co/150x150/10B981/FFFFFF?text=AFTER'" alt="After Photo Placeholder" class="w-full rounded-lg h-auto border-2 border-green-500 shadow-md">
+                    </div>
+                </div>
+
+                <!-- Transformation 4 (Female Focus) -->
+                <div class="bg-card-bg rounded-xl shadow-2xl overflow-hidden transform hover:scale-[1.02] transition duration-300">
+                    <div class="p-4 border-b border-gray-700">
+                        <h3 class="text-xl font-bold text-gray-100 mb-2">Client D (Female)</h3>
+                        <p class="text-sm text-gray-400">Lost 22 lbs in 60 days. Focus: Confidence and Tone.</p>
+                    </div>
+                    <div class="flex flex-col items-center p-4 space-y-4">
+                        <img src="https://placehold.co/150x150/EF4444/FFFFFF?text=BEFORE%0A(Start)" onerror="this.onerror=null; this.src='https://placehold.co/150x150/EF4444/FFFFFF?text=BEFORE'" alt="Before Photo Placeholder" class="w-full rounded-lg h-auto border-2 border-red-500 shadow-md">
+                        <img src="https://placehold.co/150x150/10B981/FFFFFF?text=AFTER%0A(Toned)" onerror="this.onerror=null; this.src='https://placehold.co/150x150/10B981/FFFFFF?text=AFTER'" alt="After Photo Placeholder" class="w-full rounded-lg h-auto border-2 border-green-500 shadow-md">
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-12">
+                <p class="text-xl text-gray-300 mb-6">
+                    Ready to write your own success story? Find the program that matches your ambition.
+                </p>
+            </div>
+        </section>
+
+        <!-- 4. Pricing Section -->
+        <section id="pricing" class="hidden">
+            <h2 class="text-4xl font-bold text-center mb-12 text-gradient">Select Your MEATBONEXX Program.</h2>
+
+            <div class="grid lg:grid-cols-3 gap-8">
+
+                <!-- 1. Basic Course -->
+                <div class="bg-card-bg p-6 rounded-xl shadow-2xl flex flex-col justify-between border border-gray-700 hover:shadow-teal-500/30 transition duration-300">
+                    <div>
+                        <span class="text-sm font-semibold text-gray-400 uppercase">30 Days</span>
+                        <h3 class="text-3xl font-extrabold my-2 text-white">Foundation</h3>
+                        <p class="text-gray-300 mb-6">Learn the core metabolic principles and establish the foundation for your new routine.</p>
+                        <div class="text-4xl font-extrabold mb-6">
+                            <span class="text-teal-400">$29</span>
+                            <span class="text-xl text-gray-500"> / one-time</span>
+                        </div>
+                        <ul class="space-y-3 text-gray-300 mb-8">
+                            <li class="flex items-center"><svg class="w-5 h-5 text-green-400 mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg> 30 Days of Core Educational Modules</li>
+                            <li class="flex items-center"><svg class="w-5 h-5 text-green-400 mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg> Introductory Nutrition Guide</li>
+                            <li class="flex items-center text-gray-500"><svg class="w-5 h-5 text-gray-500 mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg> Community Access Only</li>
+                        </ul>
+                    </div>
+                    <button class="buy-button w-full bg-gray-600 hover:bg-gray-700 text-white font-semibold py-3 rounded-lg transition duration-300 shadow-md">
+                        Enroll in Foundation
+                    </button>
+                </div>
+
+                <!-- 2. Optimal Course (Recommended) -->
+                <div class="bg-card-bg p-8 rounded-xl shadow-2xl flex flex-col justify-between border-gradient-teal transform scale-105">
+                    <div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm font-semibold text-teal-400 uppercase">60 Days</span>
+                            <span class="bg-teal-500/20 text-teal-400 text-xs font-bold py-1 px-3 rounded-full">MOST POPULAR</span>
+                        </div>
+                        <h3 class="text-4xl font-extrabold my-3 text-white">Breakthrough</h3>
+                        <p class="text-gray-300 mb-6">Accelerate your progress with detailed tracking and direct guidance for guaranteed results.</p>
+                        <div class="text-5xl font-extrabold mb-6">
+                            <span class="text-teal-400">$79</span>
+                            <span class="text-xl text-gray-500"> / one-time</span>
+                        </div>
+                        <ul class="space-y-3 text-gray-300 mb-8">
+                            <li class="flex items-center"><svg class="w-5 h-5 text-green-400 mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg> **Includes Foundation**</li>
+                            <li class="flex items-center"><svg class="w-5 h-5 text-green-400 mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg> 60-Day Advanced Training Modules</li>
+                            <li class="flex items-center"><svg class="w-5 h-5 text-green-400 mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg> Direct Support from Community Mentors</li>
+                        </ul>
+                    </div>
+                    <button class="buy-button w-full bg-gradient-to-r from-teal-500 to-green-600 hover:from-teal-600 hover:to-green-700 text-white font-bold py-3 rounded-lg shadow-xl transition duration-300">
+                        Select Breakthrough
+                    </button>
+                </div>
+
+                <!-- 3. Premium Course -->
+                <div class="bg-card-bg p-6 rounded-xl shadow-2xl flex flex-col justify-between border border-gray-700 hover:shadow-teal-500/30 transition duration-300">
+                    <div>
+                        <span class="text-sm font-semibold text-gray-400 uppercase">90 Days</span>
+                        <h3 class="text-3xl font-extrabold my-2 text-white">Personal Coaching</h3>
+                        <p class="text-gray-300 mb-6">Maximum accountability with 1-on-1 expert support for guaranteed, personalized success.</p>
+                        <div class="text-4xl font-extrabold mb-6">
+                            <span class="text-teal-400">$199</span>
+                            <span class="text-xl text-gray-500"> / month</span>
+                        </div>
+                        <ul class="space-y-3 text-gray-300 mb-8">
+                            <li class="flex items-center"><svg class="w-5 h-5 text-green-400 mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg> **Includes Breakthrough**</li>
+                            <li class="flex items-center"><svg class="w-5 h-5 text-green-400 mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg> Weekly Private Strategy Sessions</li>
+                            <li class="flex items-center"><svg class="w-5 h-5 text-green-400 mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg> Fully Customized Nutrition & Workout Plans</li>
+                        </ul>
+                    </div>
+                    <button class="buy-button w-full bg-gray-600 hover:bg-gray-700 text-white font-semibold py-3 rounded-lg transition duration-300 shadow-md">
+                        Enroll in Personal Coaching
+                    </button>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 5. Checkout Section (Payment Form Mockup) -->
+        <section id="checkout" class="hidden">
+            <h2 class="text-4xl font-bold text-center mb-12 text-gradient">Enrollment: Reserve Your Spot in the Program</h2>
+
+            <div class="bg-card-bg p-8 rounded-xl shadow-2xl max-w-2xl mx-auto border border-gray-700">
+                <form onsubmit="alertMessage('Enrollment requested! We will contact you shortly to confirm registration.', 'success'); return false;">
+                    <h3 class="text-2xl font-semibold text-white mb-4 border-b border-gray-700 pb-2">1. Your Details</h3>
+                    <div class="mb-4">
+                        <label for="checkout-name" class="block text-gray-300 font-semibold mb-2">Your Full Name</label>
+                        <input type="text" id="checkout-name" required class="w-full p-3 bg-primary-dark border border-gray-700 rounded-lg focus:ring-teal-500 focus:border-teal-500 outline-none" placeholder="John Smith">
+                    </div>
+                    <div class="mb-6">
+                        <label for="checkout-email" class="block text-gray-300 font-semibold mb-2">Email (For Program Access)</label>
+                        <input type="email" id="checkout-email" required class="w-full p-3 bg-primary-dark border border-gray-700 rounded-lg focus:ring-teal-500 focus:border-teal-500 outline-none" placeholder="example@mail.com">
+                    </div>
+                    
+                    <h3 class="text-2xl font-semibold text-white mb-4 border-b border-gray-700 pb-2 mt-8">2. Payment Details (Mockup)</h3>
+                    <p class="text-gray-400 mb-4 text-sm">Note: This form is a mockup and does not process real payments. Submitting confirms your request for registration.</p>
+
+                    <div class="mb-4">
+                        <label for="card-number" class="block text-gray-300 font-semibold mb-2">Card Number</label>
+                        <input type="text" id="card-number" placeholder="XXXX XXXX XXXX XXXX" required class="w-full p-3 bg-primary-dark border border-gray-700 rounded-lg focus:ring-teal-500 focus:border-teal-500 outline-none">
+                    </div>
+                    <div class="grid grid-cols-3 gap-4 mb-6">
+                        <div>
+                            <label for="expiry" class="block text-gray-300 font-semibold mb-2">Expiry</label>
+                            <input type="text" id="expiry" placeholder="MM/YY" required class="w-full p-3 bg-primary-dark border border-gray-700 rounded-lg focus:ring-teal-500 focus:border-teal-500 outline-none">
+                        </div>
+                        <div class="col-span-2">
+                            <label for="cvv" class="block text-gray-300 font-semibold mb-2">CVV (3 Digits)</label>
+                            <input type="text" id="cvv" placeholder="123" required class="w-full p-3 bg-primary-dark border border-gray-700 rounded-lg focus:ring-teal-500 focus:border-teal-500 outline-none">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full bg-gradient-to-r from-green-500 to-teal-600 hover:from-green-600 hover:to-teal-700 text-white font-bold py-3 rounded-lg transition duration-300 shadow-xl text-lg">
+                        Submit Registration Request
+                    </button>
+                    <p class="text-center text-gray-500 text-xs mt-3">All information is strictly confidential.</p>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-primary-dark border-t border-gray-800 mt-10 py-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-gray-500 text-sm">
+            <p>&copy; 2025 MEATBONEXX. All Rights Reserved. Course Prototype for Business Model Demonstration.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
